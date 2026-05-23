@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helados Mágicos | Experiencia Gourmet 🍦</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Fondo Tecnológico Animado -->
+    <div class="tech-bg"></div>
+    <!-- Cursor Tech (Efecto Visual) -->
+    <div class="cursor-glow"></div>
+
+    <nav class="navbar">
+        <div class="logo">Mágicos<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="hero-content reveal">
+            <h1>Helados <span class="gradient-text">Mágicos</span></h1>
+            <p id="typing-text"></p>
+            <a href="#menu" class="btn-primary">Explorar Menú</a>
+        </div>
+        <div class="hero-image reveal">
+            <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?q=80&w=800&auto=format&fit=crop" alt="Helado principal">
+        </div>
+    </header>
+
+    <section id="nosotros" class="section">
+        <div class="container reveal">
+            <h2 class="section-title">Nuestra Esencia</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>En <strong>Helados Mágicos</strong>, no solo hacemos postres; creamos momentos de felicidad utilizando procesos de congelación de vanguardia y los ingredientes más puros del mundo.</p>
+                    <p>Nuestra misión es llevar la heladería a una nueva dimensión tecnológica, manteniendo el amor por lo natural.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item"><span>100%</span><p>Natural</p></div>
+                    <div class="stat-item"><span>-18°C</span><p>Perfección</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title reveal">Menú Futurista</h2>
+            <div class="menu-grid">
+                {% for helado in helados %}
+                <div class="card reveal">
+                    <div class="card-img">
+                        <img src="{{ helado.imagen }}" alt="{{ helado.nombre }}" onerror="this.onerror=null; this.src='https://placehold.co/500x500/ff4d6d/white?text=Helado+Mágico';">
+                        <div class="price-tag">{{ helado.precio }} Bs</div>
+                    </div>
+                    <div class="card-info">
+                        <h3>{{ helado.nombre }}</h3>
+                        <p>{{ helado.desc }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section">
+        <div class="container reveal">
+            <h2 class="section-title">Encuéntranos</h2>
+            <div class="contact-info">
+                <div class="glass-card">
+                    <h3>📍 Ubicación Central</h3>
+                    <p>Av. German Busch, San Roque, El Alto</p>
+                    <h3>📞 WhatsApp</h3>
+                    <p>73087120</p>
+                    <h3>⏰ Horarios</h3>
+                    <p>Lun - Dom: 10:00 - 22:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Helados Mágicos. Desarrollado con ❤️ y tecnología.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
